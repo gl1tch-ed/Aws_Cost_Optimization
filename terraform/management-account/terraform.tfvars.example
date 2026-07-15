@@ -1,0 +1,22 @@
+region              = "us-east-1"
+scan_regions         = ["us-east-1", "us-west-2"]
+
+# Must be globally unique - do not reuse a real internal bucket name.
+report_bucket_name   = "cost-optimizer-reports-<your-unique-suffix>"
+
+notification_emails  = ["you@example.com"]
+
+# Confidential: real account ids go in a git-ignored terraform.tfvars, not here.
+member_account_ids   = ["<MEMBER_ACCOUNT_ID_1>", "<MEMBER_ACCOUNT_ID_2>"]
+member_role_name     = "CostOptimizerScanRole"
+
+# Or discover accounts automatically from AWS Organizations:
+# member_account_ids = []
+# discover_accounts  = true
+
+# Every 6 months (Jan & Jul, 1st, 06:00 UTC). Change to cron(0 6 1 * ? *) for monthly.
+schedule_expression  = "cron(0 6 1 1,7 ? *)"
+
+enable_ai_summary    = true
+lookback_days        = 14
+snapshot_max_age_days = 90
